@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MenteFinanciera App</title>
+    <meta name="description" content="Tu espacio seguro, anónimo e inteligente para tomar el control de tu futuro financiero.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Cabecera -->
+        <header class="app-top-bar">
+            <div class="app-logo-wrapper">
+                <div class="logo-text-group">
+                    <img src="Logo.jpeg" alt="MenteFinanciera Logo" class="app-logo-img">
+                    <span class="app-brand-name">MenteFinanciera</span>
+                </div>
+                <span class="status-indicator"></span>
+            </div>
+            <span id="user-greeting" class="user-greeting" style="display: none;"></span>
+            <button id="btn-logout" class="logout-btn" style="display: none;"><i class="fas fa-sign-out-alt"></i></button>
+        </header>
+
+        <!-- Contenedor de Vistas -->
+        <div class="app-views-container">
+
+            <!-- VISTA: LOGIN -->
+            <main class="app-main-view view-section active-view" id="view-login">
+                <div class="login-container">
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <i class="fas fa-user-circle" style="font-size: 4.5rem; color: white; margin-bottom: 15px;"></i>
+                        <h2 style="color: white; font-size: 1.6rem;">Bienvenido a MenteFinanciera</h2>
+                        <p style="color: rgba(255,255,255,0.8); font-size: 0.95rem; margin-top: 5px;">Tu espacio seguro y anónimo.</p>
+                    </div>
+                    <div class="login-form" style="background: white; padding: 25px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.2);">
+                        <input type="text" id="login-name" class="app-input-field mb-10" placeholder="Tu Nombre" style="font-size: 1.05rem;">
+                        <input type="password" id="login-pass" class="app-input-field mb-10" placeholder="Contraseña" style="font-size: 1.05rem;">
+                        <button id="btn-login-submit" class="app-pill-btn btn-navy btn-block" style="width: 100%; padding: 14px; margin-top: 15px; font-size: 1.1rem;">Entrar</button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- VISTA: INICIO -->
+            <main class="app-main-view view-section" id="view-inicio">
+                <div class="view-scrollable-content">
+                    <h2 class="view-title text-center" style="margin-bottom: 5px;">Tu Espacio Seguro</h2>
+                    <p class="hero-intro text-center" style="color: var(--text-light); margin-bottom: 25px; font-size: 0.95rem;">
+                        Anónimo e inteligente para tomar el control de tu futuro financiero.
+                    </p>
+                    
+                    <div class="info-card">
+                        <h3><i class="fas fa-rocket text-green"></i> Nuestra Misión</h3>
+                        <p>Democratizar la educación financiera y desestigmatizar la ansiedad económica mediante la integración de IA, ofreciendo herramientas que devuelvan tu tranquilidad.</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><i class="fas fa-robot text-navy"></i> ¿Cómo funciona Nexo?</h3>
+                        <p>Nexo es tu IA entrenada en primeros auxilios psicológicos y finanzas. Te orientará paso a paso para organizar deudas, ahorro o presupuestos sin juzgarte.</p>
+                    </div>
+
+                    <div class="founders-section text-center" style="margin-top: 30px; margin-bottom: 20px;">
+                        <h3 style="margin-bottom: 15px; font-size: 1.1rem; color: var(--navy-blue);">Equipo Fundador</h3>
+                        <div class="founders-flex">
+                            <span class="founder-badge">Felipe Rubilar</span>
+                            <span class="founder-badge">Alonso Gallegos</span>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 8px;">Ingenieros Civiles en Informática e Innovación Tecnológica</p>
+                    </div>
+                </div>
+            </main>
+
+            <!-- VISTA: APRENDE -->
+            <main class="app-main-view view-section" id="view-aprende">
+                <div class="view-scrollable-content">
+                    <h2 class="view-title text-center" style="margin-bottom: 5px;">Píldoras Financieras</h2>
+                    <p class="text-center" style="margin-bottom: 20px; font-size: 0.95rem; color: var(--text-light);">Consejos rápidos para transformar tu relación con el dinero.</p>
+                    
+                    <div class="tip-list">
+                        <div class="tip-card-app">
+                            <div class="tip-icon-app"><i class="fas fa-wallet"></i></div>
+                            <div class="tip-text-app">
+                                <h4>Regla 50/30/20</h4>
+                                <p>Destina 50% a necesidades, 30% a gastos y 20% a ahorro/inversión.</p>
+                            </div>
+                        </div>
+                        <div class="tip-card-app">
+                            <div class="tip-icon-app"><i class="fas fa-chart-line"></i></div>
+                            <div class="tip-text-app">
+                                <h4>Fondo de Emergencia</h4>
+                                <p>Construye un colchón de 3 a 6 meses de gastos fijos para imprevistos.</p>
+                            </div>
+                        </div>
+                        <div class="tip-card-app">
+                            <div class="tip-icon-app"><i class="fas fa-brain"></i></div>
+                            <div class="tip-text-app">
+                                <h4>Psicología del Gasto</h4>
+                                <p>Aplica la regla de las 48h antes de una compra no esencial.</p>
+                            </div>
+                        </div>
+                        <div class="tip-card-app">
+                            <div class="tip-icon-app"><i class="fas fa-file-invoice-dollar"></i></div>
+                            <div class="tip-text-app">
+                                <h4>Deuda Inteligente</h4>
+                                <p>Distingue deuda buena (educación, negocio) de la mala (consumo).</p>
+                            </div>
+                        </div>
+                        <div class="tip-card-app">
+                            <div class="tip-icon-app"><i class="fas fa-piggy-bank"></i></div>
+                            <div class="tip-text-app">
+                                <h4>Págate a ti Primero</h4>
+                                <p>Separa un % fijo para ahorro apenas recibas tu ingreso.</p>
+                            </div>
+                        </div>
+                        <div class="tip-card-app">
+                            <div class="tip-icon-app"><i class="fas fa-search-dollar"></i></div>
+                            <div class="tip-text-app">
+                                <h4>Gastos Hormiga</h4>
+                                <p>Anota lo que gastas al mes para identificar fugas de dinero (cafés, snacks).</p>
+                            </div>
+                        </div>
+                        <div class="tip-card-app">
+                            <div class="tip-icon-app"><i class="fas fa-seedling"></i></div>
+                            <div class="tip-text-app">
+                                <h4>Invierte a Largo Plazo</h4>
+                                <p>El interés compuesto genera un crecimiento exponencial con el tiempo.</p>
+                            </div>
+                        </div>
+                        <div class="tip-card-app">
+                            <div class="tip-icon-app"><i class="fas fa-book-reader"></i></div>
+                            <div class="tip-text-app">
+                                <h4>Edúcate Constantemente</h4>
+                                <p>Dedica tiempo a leer sobre finanzas y entender los mercados.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- VISTA: NEXO IA -->
+            <main class="app-main-view view-section active-view" id="view-nexo">
+                <div class="app-chat-messages" id="chat-messages">
+                    <div class="message nexo-message">
+                        <p>Hola, soy Nexo. Estoy aquí para escucharte y ayudarte a ordenar tus finanzas con calma. ¿Por dónde te gustaría empezar? ¿Deudas, ahorro o presupuesto?</p>
+                    </div>
+                    
+                    <!-- Botones de Acción Rápida (Se mueven con el scroll) -->
+                    <div class="app-quick-actions">
+                        <button class="app-pill-btn btn-green" id="btn-habla-nexo">Habla con Nexo</button>
+                        <button class="app-pill-btn btn-navy" id="btn-anonimo">De manera anónima</button>
+                        <button class="app-pill-btn btn-outline" id="btn-login">Iniciar sesión</button>
+                    </div>
+                </div>
+                
+                <!-- Área de Entrada -->
+                <div class="app-input-area">
+                    <div class="app-input-wrapper">
+                        <input type="text" id="chat-input" placeholder="Escribe tu consulta o cómo te sientes...">
+                        <button class="app-btn-send" id="btn-send"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </main>
+
+            <!-- VISTA: CALCULADORA -->
+            <main class="app-main-view view-section" id="view-calculadora">
+                <div class="view-scrollable-content">
+                    <h2 class="view-title text-center" style="margin-bottom: 5px;">Calculadora</h2>
+                    <p class="text-center" style="margin-bottom: 20px; font-size: 0.95rem; color: var(--text-light);">Distribuye tu dinero inteligentemente.</p>
+                    
+                    <div style="display: flex; align-items: center; gap: 15px; background: white; padding: 15px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                        <i class="fas fa-money-bill-wave" style="font-size: 2rem; color: var(--emerald-green);"></i>
+                        <input type="number" id="calc-total-money" class="app-input-field" placeholder="Dinero Total (ej: 100000)" style="font-size: 1.2rem; font-weight: bold; width: 100%; margin-bottom: 0;">
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 15px; margin-top: 25px;">
+                        <button id="btn-add-item" class="app-pill-btn btn-navy" style="padding: 12px 15px; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(10, 25, 47, 0.2);">
+                            <i class="fas fa-plus" style="font-size: 1.2rem;"></i>
+                        </button>
+                        <span id="calc-item-count" style="background: white; padding: 8px 16px; border-radius: 20px; font-weight: 600; color: var(--navy-blue); border: 2px solid var(--navy-blue);">0 elementos</span>
+                    </div>
+
+                    <!-- Formulario agregar (oculto) -->
+                    <div id="calc-add-form" style="display: none; background: white; padding: 20px; border-radius: 12px; margin-top: 20px; border: 1px solid var(--border-color); box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                        <h4 style="margin-bottom: 15px; color: var(--navy-blue);">Agregar Apartado</h4>
+                        <input type="text" id="calc-item-name" class="app-input-field mb-10" placeholder="Nombre (ej: Ahorros)">
+                        <select id="calc-item-percent" class="app-input-field mb-10" style="background-color: white;">
+                            <!-- JS Opciones -->
+                        </select>
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <button id="btn-save-item" class="app-pill-btn btn-green" style="flex: 1;">Agregar</button>
+                            <button id="btn-cancel-item" class="app-pill-btn btn-outline" style="flex: 1;">Cancelar</button>
+                        </div>
+                    </div>
+
+                    <!-- Lista de elementos agregados -->
+                    <div id="calc-items-list" style="margin-top: 20px;"></div>
+
+                    <button id="btn-calculate" class="app-pill-btn btn-navy btn-block" style="width: 100%; margin-top: 30px; padding: 14px; font-size: 1.1rem; font-weight: 600;">
+                        <i class="fas fa-calculator" style="margin-right: 8px;"></i> CALCULAR
+                    </button>
+
+                    <!-- Resultados -->
+                    <div id="calc-results" style="margin-top: 30px; display: none; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                        <h3 style="color: var(--navy-blue); margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; text-align: center;">Resultados</h3>
+                        <div id="calc-results-list"></div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- VISTA: EXPERTOS -->
+            <main class="app-main-view view-section" id="view-expertos">
+                <div class="view-scrollable-content">
+                    <div class="premium-card-visual text-center">
+                        <i class="fas fa-user-tie premium-icon"></i>
+                        <h3 style="color: white; font-size: 1.3rem;">Asesoría Confidencial</h3>
+                    </div>
+
+                    <h2 class="view-title text-center" style="margin-top: 20px;">Escala a un Experto</h2>
+                    <p class="text-center" style="font-size: 0.95rem; margin-bottom: 20px; color: var(--text-light);">
+                        Conecta de manera anónima y segura con asesores financieros y psicólogos certificados.
+                    </p>
+                    
+                    <div class="premium-pricing-app text-center">
+                        <span class="price" style="font-size: 1.5rem; font-weight: 700; color: var(--navy-blue);">$10.000 CLP</span> 
+                        <span class="per-session" style="color: var(--text-light);">/ sesión online</span>
+                    </div>
+
+                    <ul class="premium-benefits-app">
+                        <li><i class="fas fa-check-circle text-green"></i> Análisis profundo de tu situación</li>
+                        <li><i class="fas fa-check-circle text-green"></i> Plan de acción personalizado</li>
+                        <li><i class="fas fa-check-circle text-green"></i> Privacidad y anonimato total</li>
+                    </ul>
+
+                    <!-- Botón de Pago -->
+                    <button id="btn-open-payment" class="app-pill-btn btn-green btn-block" style="width: 100%; margin: 20px 0; padding: 14px; font-size: 1.1rem; font-weight: 600; box-shadow: 0 4px 15px rgba(4, 106, 56, 0.3);">
+                        <i class="fas fa-credit-card" style="margin-right: 8px;"></i> Pagar la App
+                    </button>
+
+                    <!-- Botón de Cancelar Suscripción (Oculto por defecto) -->
+                    <button id="btn-cancel-premium" class="app-pill-btn btn-block" style="width: 100%; margin-bottom: 20px; padding: 14px; font-size: 1.1rem; font-weight: 600; background-color: #ef4444; color: white; border: none; display: none; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);">
+                        <i class="fas fa-times-circle" style="margin-right: 8px;"></i> Cancelar Suscripción
+                    </button>
+
+                    <div class="contact-box">
+                        <h4 style="margin-bottom: 15px; color: var(--navy-blue);"><i class="fas fa-headset"></i> Contáctanos Directamente</h4>
+                        
+                        <a href="https://www.instagram.com/ingenieriaudd.ccp/" target="_blank" class="app-pill-btn instagram-btn" style="display: block; text-align: center; text-decoration: none; margin-bottom: 15px; padding: 10px; color: white;">
+                            <i class="fab fa-instagram" style="font-size: 1.1rem; margin-right: 5px;"></i> Instagram @ingenieriaudd.ccp
+                        </a>
+
+                        <div class="contact-item align-top">
+                            <i class="fas fa-map-marker-alt" style="color: #e11d48; margin-top: 3px;"></i>
+                            <div class="address-info">
+                                <strong>Universidad del Desarrollo</strong><br>
+                                Campus Pedro de Valdivia, Concepción
+                            </div>
+                        </div>
+
+                        <!-- Mapa Visual -->
+                        <div class="map-container">
+                            <iframe 
+                                src="https://maps.google.com/maps?q=Universidad+del+Desarrollo+Campus+Pedro+de+Valdivia&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                                width="100%" 
+                                height="180" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+
+                        <!-- Botón Dirección -->
+                        <a href="https://maps.app.goo.gl/gTfoRuB28XQLeye3A" target="_blank" class="app-pill-btn btn-outline" style="display: block; text-align: center; text-decoration: none; margin-top: 15px; padding: 10px;">
+                            <i class="fas fa-directions"></i> Ver en Google Maps
+                        </a>
+                    </div>
+
+                    <form id="contact-form" class="app-contact-form" style="margin-top: 25px; padding-bottom: 20px;">
+                        <h4 style="margin-bottom: 15px; color: var(--navy-blue);">Envíanos un mensaje</h4>
+                        <input type="text" id="name" placeholder="Tu Nombre" required class="app-input-field">
+                        <input type="email" id="email" placeholder="Tu Correo" required class="app-input-field">
+                        <textarea id="message" rows="3" placeholder="¿En qué te podemos ayudar?" required class="app-input-field"></textarea>
+                        <button type="submit" class="app-pill-btn btn-navy btn-block" style="width: 100%; margin-top: 10px;">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </main>
+
+        </div>
+
+        <!-- Barra de Navegación Inferior -->
+        <nav class="app-bottom-bar">
+            <a href="#" class="tab-item" data-target="view-inicio">
+                <i class="fas fa-home"></i>
+                <span>Inicio</span>
+            </a>
+            <a href="#" class="tab-item" data-target="view-aprende">
+                <i class="far fa-lightbulb"></i>
+                <span>Aprende</span>
+            </a>
+            <a href="#" class="tab-item active" data-target="view-nexo">
+                <i class="fas fa-comment-dots"></i>
+                <span>Nexo IA</span>
+            </a>
+            <a href="#" class="tab-item" data-target="view-calculadora">
+                <i class="fas fa-money-bill-wave"></i>
+                <span>Calculadora</span>
+            </a>
+            <a href="#" class="tab-item" data-target="view-expertos">
+                <i class="fas fa-user-tie"></i>
+                <span>Expertos</span>
+            </a>
+        </nav>
+    </div>
+
+
+
+    <!-- Modal de Pago -->
+    <div id="payment-modal" class="payment-modal-overlay">
+        <div class="payment-modal-content">
+            <div class="payment-modal-header">
+                <h3><i class="fas fa-wallet text-green" style="margin-right: 8px;"></i> Elige tu método de pago</h3>
+                <button id="btn-close-payment" class="close-modal-btn">&times;</button>
+            </div>
+            
+            <div id="payment-form-container">
+                <!-- Opción 1: Código -->
+                <div class="payment-section">
+                    <label style="display:block; margin-bottom: 8px; font-weight: 600; color: var(--navy-blue); font-size: 0.9rem;">OPCIÓN 1: Tienes un código especial</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="promo-code-input" class="app-input-field" placeholder="Ingresa tu código aquí (ej: yo)" style="flex: 1;">
+                        <button id="btn-apply-code" class="app-pill-btn btn-navy" style="padding: 10px 15px;">Aplicar Código</button>
+                    </div>
+                </div>
+
+                <div class="payment-separator">
+                    <span>O</span>
+                </div>
+
+                <!-- Opción 2: Tarjeta -->
+                <div class="payment-section">
+                    <label style="display:block; margin-bottom: 8px; font-weight: 600; color: var(--navy-blue); font-size: 0.9rem;">OPCIÓN 2: Tarjeta de Crédito / Débito</label>
+                    <input type="text" id="card-number" class="app-input-field mb-10" placeholder="Número de la tarjeta 0000 0000 0000 0000">
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <input type="text" id="card-date" class="app-input-field" placeholder="MM/AA" style="flex: 1;">
+                        <input type="text" id="card-cvv" class="app-input-field" placeholder="CVV" style="flex: 1;">
+                    </div>
+                    <input type="text" id="card-name" class="app-input-field mb-10" placeholder="Nombre en la tarjeta">
+                    
+                    <button id="btn-pay-card" class="app-pill-btn btn-green btn-block" style="width: 100%; padding: 12px; margin-top: 15px;">PAGAR AHORA</button>
+                </div>
+            </div>
+
+            <!-- Mensaje de Éxito Oculto -->
+            <div id="payment-success-msg" style="display: none; text-align: center; padding: 30px 0;">
+                <i class="fas fa-check-circle" style="font-size: 3rem; color: var(--emerald-green); margin-bottom: 15px;"></i>
+                <h3 style="color: var(--emerald-green);">¡Compra realizada!</h3>
+                <p style="color: var(--text-light); margin-top: 10px;">Tu pago ha sido procesado exitosamente.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
