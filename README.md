@@ -69,8 +69,8 @@ El frontend nunca ve la API key: el servidor Flask actúa como intermediario, ag
 **Requisitos:** Python 3.10 o superior y una API key gratuita de [Google AI Studio](https://aistudio.google.com/apikey).
 
 ```bash
-git clone https://github.com/FeliRow196/nexo.backend.git
-cd nexo.backend
+git clone https://github.com/FeliRow196/mentefinanciera.git
+cd mentefinanciera
 
 # 1. Configura tu clave
 cp .env.example .env          # en Windows: copy .env.example .env
