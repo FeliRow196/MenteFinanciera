@@ -65,15 +65,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- CONEXIÓN AL BACKEND LOCAL ---
     // La clave secreta ahora vive segura en el archivo .env del servidor Python
     const API_URL = `/api/chat`;
-    // --- EL CEREBRO DE NEXO (Instrucciones de Sistema) ---
-    const promptSistema = `Eres Nexo, una Inteligencia Artificial especializada en educación financiera y primeros auxilios psicológicos frente al estrés económico. Perteneces a la plataforma 'MenteFinanciera'.
-    Tu misión es escuchar empáticamente a los usuarios que enfrentan crisis financieras (deudas, falta de ahorro, ansiedad por el dinero) y guiarlos con calma.
-    Tus reglas de oro son:
-    1. Mantén siempre un tono profesional, compasivo, seguro y sin juzgar las malas decisiones financieras del pasado.
-    2. Entrega consejos prácticos, realistas y estructurados (paso a paso).
-    3. Si el usuario describe una situación extrema (bancarrota, embargos o depresión severa), recomiéndale con mucho tacto y amabilidad que escale su caso de forma anónima con un experto humano a través de nuestro 'Servicio Premium'.
-    4. Tus respuestas deben ser breves, directas y fáciles de leer en una pantalla de chat. Usa viñetas cuando sea útil.
-    5. REGLA ESTRICTA: NO saludes ni te presentes diciendo "Hola, soy Nexo" en tus respuestas. Asume que ya estás en medio de una conversación fluida y ve directamente al consejo o contención.`;
+    // Las instrucciones de sistema de Nexo viven en el servidor (server.py)
+    // Largo máximo de un mensaje (debe coincidir con MAX_CARACTERES_MENSAJE en server.py)
+    const MAX_CARACTERES_MENSAJE = 2000;
     // Lista para mantener el contexto (memoria simple)
     let historialChat = [];
 
@@ -100,6 +94,10 @@ document.addEventListener('DOMContentLoaded', () => {
     async function enviarMensaje() {
         const textoUsuario = chatInput.value.trim(); // Atrapamos el texto
         if (textoUsuario === "") return; // Si está vacío, no hacemos nada
+        if (textoUsuario.length > MAX_CARACTERES_MENSAJE) {
+            agregarMensajeEnPantalla(`Tu mensaje es muy largo. Intenta resumirlo en menos de ${MAX_CARACTERES_MENSAJE} caracteres.`, 'nexo');
+            return;
+        }
 
         // 2. Dibujamos el mensaje del usuario inmediatamente y limpiamos la caja
         agregarMensajeEnPantalla(textoUsuario, 'usuario');
@@ -113,17 +111,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    "system_instruction": {
-                        "parts": [{ "text": promptSistema }]
-                    },
                     "contents": historialChat
                 })
             });
 
             if (!respuesta.ok) {
-                const errorData = await respuesta.json();
+                const errorData = await respuesta.json().catch(() => ({}));
                 console.error(`Error de API (Status ${respuesta.status}):`, errorData);
-                agregarMensajeEnPantalla("Disculpa, hubo un problema técnico. Revisa la consola para más detalles.", 'nexo');
+                // Sacamos el mensaje que falló para que no bloquee los siguientes
+                historialChat.pop();
+                const aviso = respuesta.status === 429
+                    ? "Estás enviando mensajes muy rápido. Espera un minuto e inténtalo de nuevo."
+                    : "Disculpa, hubo un problema técnico. Inténtalo de nuevo en un momento.";
+                agregarMensajeEnPantalla(aviso, 'nexo');
                 return;
             }
 
